@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Batool — Developer & Business Analyst. Builds web apps, analyzes data, breaks things to fix them." />
+  <title>~/batool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- background fx -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="scanline" aria-hidden="true"></div>
+
+  <!-- floating code snippets in background -->
+  <div class="floating-code" aria-hidden="true">
+    <span class="code-frag" style="--x:10%;--y:15%;--d:0s;">&lt;/&gt;</span>
+    <span class="code-frag" style="--x:85%;--y:20%;--d:1.2s;">{ }</span>
+    <span class="code-frag" style="--x:8%;--y:70%;--d:2.4s;">0x1A</span>
+    <span class="code-frag" style="--x:90%;--y:78%;--d:3.6s;">npm</span>
+    <span class="code-frag" style="--x:50%;--y:92%;--d:4.8s;">git</span>
+    <span class="code-frag" style="--x:75%;--y:50%;--d:2s;">=&gt;</span>
+    <span class="code-frag" style="--x:15%;--y:45%;--d:3s;">SELECT *</span>
+  </div>
+
+  <main class="wrap">
+    <!-- terminal-style header -->
+    <header class="terminal">
+      <div class="terminal-top">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        <span class="term-title">bash — batool@riyadh — 80x24</span>
+      </div>
+      <div class="terminal-body">
+        <p class="term-line"><span class="prompt">batool@riyadh</span><span class="sep">:</span><span class="path">~</span><span class="sep">$</span> <span class="cmd">whoami</span></p>
+        <p class="term-out" id="whoami-out"></p>
+        <p class="term-line"><span class="prompt">batool@riyadh</span><span class="sep">:</span><span class="path">~</span><span class="sep">$</span> <span class="cmd">cat intro.txt</span></p>
+        <p class="term-out" id="intro-out"></p>
+        <p class="term-line"><span class="prompt">batool@riyadh</span><span class="sep">:</span><span class="path">~</span><span class="sep">$</span> <span class="cursor">_</span></p>
+      </div>
+    </header>
+
+    <!-- identity card -->
+    <section class="identity">
+      <div class="avatar-wrap">
+        <svg class="avatar" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-label="Batool avatar">
+          <defs>
+            <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#a78bfa"/>
+              <stop offset="50%" stop-color="#f472b6"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+            <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#1a1a24"/>
+              <stop offset="100%" stop-color="#0d0d10"/>
+            </linearGradient>
+            <filter id="glow">
+              <feGaussianBlur stdDeviation="2" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- outer gradient ring -->
+          <circle cx="60" cy="60" r="58" fill="url(#g1)" class="ring" />
+          <!-- inner dark -->
+          <circle cx="60" cy="60" r="52" fill="url(#g2)" />
+          <!-- angular brackets -->
+          <text x="30" y="72" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700" fill="#a78bfa" filter="url(#glow)">&lt;</text>
+          <text x="74" y="72" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700" fill="#60a5fa" filter="url(#glow)">&gt;</text>
+          <!-- B monogram center -->
+          <text x="60" y="72" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="28" font-weight="700" fill="#fff">B</text>
+          <!-- orbiting particle -->
+          <circle r="3" fill="#f472b6" class="orbit-dot">
+            <animateMotion dur="6s" repeatCount="indefinite" path="M 60 4 A 56 56 0 1 1 59.9 4" />
+          </circle>
+        </svg>
+      </div>
+      <div class="id-text">
+        <h1 class="name">batool <span class="glitch" data-text="abu al-rahi">abu al-rahi</span></h1>
+        <p class="title">
+          <span class="role-cycle">
+            <span>full stack developer</span>
+            <span>business analyst</span>
+            <span>data tinkerer</span>
+            <span>qa &amp; pentest nerd</span>
+          </span>
+        </p>
+        <div class="status-bar">
+          <span class="status-chip live"><span class="pulse-dot"></span> online · riyadh</span>
+          <span class="status-chip"><span class="ok">✓</span> open to work</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- stack -->
+    <section class="block">
+      <h2><span class="marker">//</span> stack<span class="count">08</span></h2>
+      <div class="stack">
+        <span class="tag" data-lang="cs">ASP.NET</span>
+        <span class="tag" data-lang="cs">C#</span>
+        <span class="tag" data-lang="py">Python</span>
+        <span class="tag" data-lang="sql">SQL</span>
+        <span class="tag" data-lang="js">JavaScript</span>
+        <span class="tag" data-lang="html">HTML/CSS</span>
+        <span class="tag" data-lang="bi">Power BI</span>
+        <span class="tag" data-lang="mat">Matlab</span>
+      </div>
+    </section>
+
+    <!-- skills with bars -->
+    <section class="block">
+      <h2><span class="marker">//</span> skill_matrix</h2>
+      <div class="skills">
+        <div class="skill-row" data-level="85">
+          <div class="skill-info"><span class="skill-name">Full Stack Dev</span><span class="skill-val">85%</span></div>
+          <div class="skill-track"><div class="skill-bar"></div></div>
+        </div>
+        <div class="skill-row" data-level="80">
+          <div class="skill-info"><span class="skill-name">Data Analysis</span><span class="skill-val">80%</span></div>
+          <div class="skill-track"><div class="skill-bar"></div></div>
+        </div>
+        <div class="skill-row" data-level="75">
+          <div class="skill-info"><span class="skill-name">Database Design</span><span class="skill-val">75%</span></div>
+          <div class="skill-track"><div class="skill-bar"></div></div>
+        </div>
+        <div class="skill-row" data-level="70">
+          <div class="skill-info"><span class="skill-name">BI / Dashboarding</span><span class="skill-val">70%</span></div>
+          <div class="skill-track"><div class="skill-bar"></div></div>
+        </div>
+        <div class="skill-row" data-level="70">
+          <div class="skill-info"><span class="skill-name">QA &amp; Pentesting</span><span class="skill-val">70%</span></div>
+          <div class="skill-track"><div class="skill-bar"></div></div>
+        </div>
+        <div class="skill-row" data-level="65">
+          <div class="skill-info"><span class="skill-name">ML Integration</span><span class="skill-val">65%</span></div>
+          <div class="skill-track"><div class="skill-bar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- what i do -->
+    <section class="block">
+      <h2><span class="marker">//</span> capabilities</h2>
+      <ul class="terse">
+        <li><span class="arrow">▸</span> full-stack web apps · asp.net / c#</li>
+        <li><span class="arrow">▸</span> data pipelines &amp; ml integration</li>
+        <li><span class="arrow">▸</span> requirements engineering &amp; system design</li>
+        <li><span class="arrow">▸</span> qa, ua testing, light pentesting</li>
+        <li><span class="arrow">▸</span> bi dashboards &amp; reporting</li>
+      </ul>
+    </section>
+
+    <!-- projects -->
+    <section class="block">
+      <h2><span class="marker">//</span> selected_work<span class="count">05</span></h2>
+
+      <article class="proj" style="--i:0">
+        <div class="proj-head">
+          <h3>shipment tracking &amp; delay prediction</h3>
+          <span class="meta">grad project</span>
+        </div>
+        <p>predictive logistics — ml model flags at-risk shipments, reroutes drivers, notifies customers.</p>
+        <ul class="terse sub-list">
+          <li>data pipeline: collect → clean → train → predict</li>
+          <li>custom web ui wired to the trained model</li>
+          <li>automated driver rerouting + customer alerts</li>
+        </ul>
+      </article>
+
+      <article class="proj" style="--i:1">
+        <div class="proj-head">
+          <h3>contract management system</h3>
+          <span class="meta">co-op</span>
+        </div>
+        <p>replaced paper contracts with a 100% digital workflow.</p>
+      </article>
+
+      <article class="proj" style="--i:2">
+        <div class="proj-head">
+          <h3>ticketing system</h3>
+          <span class="meta">co-op</span>
+        </div>
+        <p>internal ticket routing between departments.</p>
+      </article>
+
+      <article class="proj" style="--i:3">
+        <div class="proj-head">
+          <h3>baan.com migration</h3>
+          <span class="meta">co-op</span>
+        </div>
+        <p>static site → dynamic web application.</p>
+      </article>
+
+      <article class="proj" style="--i:4">
+        <div class="proj-head">
+          <h3>kalimaat</h3>
+          <span class="meta">gdsc</span>
+        </div>
+        <p>web-based puzzle game. built end-to-end, deployed on vps.</p>
+      </article>
+    </section>
+
+    <!-- now -->
+    <section class="block">
+      <h2><span class="marker">//</span> now_playing</h2>
+      <div class="now-card">
+        <div class="now-row">
+          <span class="label">learning</span>
+          <span class="value">ml pipelines · system design</span>
+        </div>
+        <div class="now-row">
+          <span class="label">shipping</span>
+          <span class="value">internal web apps @ baan holdings</span>
+        </div>
+        <div class="now-row">
+          <span class="label">grinding</span>
+          <span class="value">grad project · shipment prediction</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- links -->
+    <section class="block">
+      <h2><span class="marker">//</span> links</h2>
+      <ul class="links">
+        <li>
+          <a href="https://github.com/batoolfadeel" target="_blank" rel="noopener">
+            <span class="link-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.12c-3.19.69-3.86-1.36-3.86-1.36-.52-1.33-1.27-1.69-1.27-1.69-1.04-.71.08-.69.08-.69 1.15.08 1.76 1.18 1.76 1.18 1.02 1.76 2.68 1.25 3.34.96.1-.74.4-1.25.72-1.54-2.55-.29-5.23-1.28-5.23-5.67 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.73 0c2.19-1.48 3.15-1.17 3.15-1.17.62 1.59.23 2.76.11 3.05.73.8 1.18 1.82 1.18 3.07 0 4.4-2.69 5.37-5.25 5.66.41.35.77 1.05.77 2.12v3.14c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
+            </span>
+            github
+            <span class="ext">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/batool-abu-al-rahi-08b03b283/" target="_blank" rel="noopener">
+            <span class="link-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.95v5.66H9.36V9h3.41v1.56h.05c.47-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45C23.2 24 24 23.23 24 22.28V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+            </span>
+            linkedin
+            <span class="ext">↗</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" id="mail-link" rel="noopener">
+            <span class="link-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 13.065L.975 4.5h22.05L12 13.065zM12 15.435L.975 6.87V19.5h22.05V6.87L12 15.435z"/></svg>
+            </span>
+            <span id="mail-text">mail</span>
+            <span class="ext">↗</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="foot">
+      <p>
+        <span class="foot-prompt">$</span>
+        built with <span class="heart">♥</span> &amp; too much coffee
+        <span class="sep-dot">·</span>
+        <span id="year"></span>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // obfuscated email
+    (function () {
+      const u = 'batoolfadeel';
+      const d = 'gmail.com';
+      const link = document.getElementById('mail-link');
+      const label = document.getElementById('mail-text');
+      link.addEventListener('mouseenter', () => { label.textContent = u + '@' + d; });
+      link.addEventListener('mouseleave', () => { label.textContent = 'mail'; });
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.href = 'mailto:' + u + '@' + d;
+      });
+    })();
+
+    // typewriter for terminal lines
+    function typewriter(el, text, speed, done) {
+      let i = 0;
+      function tick() {
+        if (i <= text.length) {
+          el.textContent = text.slice(0, i);
+          i++;
+          setTimeout(tick, speed);
+        } else if (done) done();
+      }
+      tick();
+    }
+    window.addEventListener('load', () => {
+      const who = document.getElementById('whoami-out');
+      const intro = document.getElementById('intro-out');
+      typewriter(who, 'batool · bis student · builder of things', 35, () => {
+        setTimeout(() => {
+          typewriter(intro, 'somewhere between business logic and production code. i ship web apps, wrangle data, and occasionally break stuff on purpose.', 18);
+        }, 300);
+      });
+    });
+
+    // animate skill bars when in view
+    const skillRows = document.querySelectorAll('.skill-row');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const row = e.target;
+          const level = row.dataset.level;
+          row.querySelector('.skill-bar').style.width = level + '%';
+          io.unobserve(row);
+        }
+      });
+    }, { threshold: 0.3 });
+    skillRows.forEach(r => io.observe(r));
+
+    // fade-in projects on scroll
+    const projs = document.querySelectorAll('.proj');
+    const pio = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in-view');
+          pio.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    projs.forEach(p => pio.observe(p));
+  </script>
+</body>
+</html>

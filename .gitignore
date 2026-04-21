@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Claude workspace
+.claude/
+
+# Detailed CV version (kept local only, not deployed)
+index-detailed.html
+styles-detailed.css
+
+# Misc
+*.log
+node_modules/
